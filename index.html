@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Clinic Patient Portal</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Simple Modal Replacement -->
+    <div class="modal-div" id="appModal">
+      <div class="modal-content-div">
+        <p id="modalMessage">Action completed successfully.</p>
+        <button class="modal-close-button" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+
+    <div class="portal-wrapper-div">
+      <!-- HEADER SECTION -->
+      <div class="header-div">
+        <div class="header-logo-div">🏥 MyClinic Patient Portal</div>
+        <div
+          class="header-user-div"
+          onclick="showModal('Welcome back, Phil Deeney. You are logged in.')"
+        >
+          Welcome, Phil Deeney
+        </div>
+      </div>
+
+      <!-- NAVIGATION SECTION -->
+      <div class="nav-div">
+        <div class="nav-link-div"><a href="#">Dashboard</a></div>
+        <div class="nav-link-div"><a href="#">Appointments</a></div>
+        <div class="nav-link-div"><a href="#">Results</a></div>
+        <div class="nav-link-div"><a href="#">Messages</a></div>
+        <div class="nav-link-div"><a href="#">Billing</a></div>
+      </div>
+
+      <!-- DASHBOARD CONTENT -->
+      <div class="dashboard-content-div">
+        <div class="welcome-div">
+          <h2>Hello, Phil!</h2>
+          <p>
+            You have 1 unread message and an appointment tomorrow at 10:00 AM.
+          </p>
+        </div>
+
+        <div class="cards-grid-div">
+          <!-- Card 1: Upcoming Appointment -->
+          <div class="info-card-div appointments">
+            <h3>📅 Appointments</h3>
+            <p><strong>Next Visit:</strong> Tomorrow, 10:00 AM</p>
+            <p><strong>Doctor:</strong> Dr. Smith</p>
+            <p><strong>Location:</strong> Main Clinic, Room 205</p>
+            <div class="card-button-div">
+              <button onclick="showModal('Appointment details viewed.')">
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: Test Results -->
+          <div class="info-card-div results">
+            <h3>🔬 Test Results</h3>
+            <p><strong>New Result:</strong> Complete Blood Count (CBC)</p>
+            <p><strong>Date:</strong> October 25, 2024</p>
+            <p>A new test result is available for review by your doctor.</p>
+            <div class="card-button-div">
+              <button onclick="showModal('Redirecting to results page...')">
+                View Results
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 3: Secure Messaging -->
+          <div class="info-card-div messages">
+            <h3>✉️ Secure Messages</h3>
+            <p><strong>Unread:</strong> 1 Message from Nurse Jane</p>
+            <p><strong>Subject:</strong> Follow-up Question</p>
+            <p>Please check your inbox for urgent message from the clinic.</p>
+            <div class="card-button-div">
+              <button onclick="showModal('Redirecting to secure messaging...')">
+                Go to Inbox
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 4: Quick Actions (Medication) -->
+          <div class="info-card-div medication">
+            <h3>💊 Medications</h3>
+            <p><strong>Active:</strong> 3 Prescriptions</p>
+            <p><strong>Next Refill Due:</strong> Nov 15, 2025</p>
+            <p>
+              Manage your current medications and send refill requests easily.
+            </p>
+            <div class="card-button-div">
+              <button
+                onclick="showModal('Redirecting to medication management...')"
+              >
+                Request Refill
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- end cards-grid-div -->
+      </div>
+      <!-- end dashboard-content-div -->
+
+      <!-- FOOTER SECTION -->
+      <div class="footer-div">
+        <p>&copy; 2025 MyClinic Health System. For emergencies, call 911.</p>
+      </div>
+    </div>
+    <!-- end portal-wrapper-div -->
+
+    <script>
+      // Simple JavaScript functions for the modal (to replace alert())
+
+      const modal = document.getElementById("appModal");
+      const modalMessage = document.getElementById("modalMessage");
+
+      // Function to show the custom modal with a specific message
+      function showModal(message) {
+        modalMessage.textContent = message;
+        modal.style.display = "flex"; // Change display to 'flex' to show and center
+      }
+
+      // Function to hide the custom modal
+      function closeModal() {
+        modal.style.display = "none";
+      }
+
+      // Hide modal if the user clicks anywhere outside of it
+      window.onclick = function (event) {
+        if (event.target == modal) {
+          closeModal();
+        }
+      };
+    </script>
+  </body>
+</html>
